@@ -1,6 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import TrendAnalyzer from "../../components/TrendAnalyzer";
+import "../../TrendAnalyzer.css";
 
 const el = document.getElementById("stahl-trend-widget");
 

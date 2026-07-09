@@ -5,21 +5,24 @@ function transformTrend(item, index) {
     active: item.active,
     searchVolume: item.search_volume,
     increasePercentage: item.increase_percentage,
-    categories: item.categories?.map(cat => cat.name) ?? [],
+    categories: item.categories?.map((cat) => cat.name) ?? [],
     related: item.trend_breakdown?.slice(0, 6) ?? [],
     trendLink: item.serpapi_google_trends_link,
     newsLink: item.serpapi_news_link,
   };
 }
 
-
-export async function fetchSerpApiTrends({
+export async function fetchTrendingNowFromSerpApi({
   apiKey,
   geo = "US",
   hours = "24",
   categoryId = null,
   limit = 12,
 }) {
+  if (!apiKey) {
+    throw new Error("Missing SerpAPI key");
+  }
+
   const params = new URLSearchParams({
     engine: "google_trends_trending_now",
     geo,
@@ -35,7 +38,7 @@ export async function fetchSerpApiTrends({
   const response = await fetch(`https://serpapi.com/search.json?${params}`);
 
   if (!response.ok) {
-    throw new Error(`SerpApi failed: ${response.status}`);
+    throw new Error(`SerpAPI failed: ${response.status}`);
   }
 
   const data = await response.json();

@@ -1,9 +1,11 @@
 import { refreshTrendingNow } from "../src/services/trends/trendService.js";
 
 export default async function handler(req, res) {
-
   console.log("SERPAPI:", process.env.SERPAPI_API_KEY);
-console.log("Keys:", Object.keys(process.env).filter(k => k.includes("SERP")));
+  console.log(
+    "Keys:",
+    Object.keys(process.env).filter((k) => k.includes("SERP")),
+  );
   try {
     const data = await refreshTrendingNow({
       apiKey: process.env.SERPAPI_API_KEY,
