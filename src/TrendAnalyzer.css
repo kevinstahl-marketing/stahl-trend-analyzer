@@ -1,12 +1,13 @@
 .stahl-trends {
-  --stahl-border: color-mix(in srgb, currentColor 14%, transparent);
-  --stahl-muted: color-mix(in srgb, currentColor 58%, transparent);
-  --stahl-soft: color-mix(in srgb, currentColor 5%, transparent);
-  --stahl-soft-hover: color-mix(in srgb, currentColor 8%, transparent);
-  --stahl-accent: var(--primaryButtonBackgroundColor, currentColor);
+  --stahl-navy: #071f3d;
+  --stahl-burgundy: #93001f;
+  --stahl-cream: #f4f1ec;
+  --stahl-green: #123f2c;
+  --stahl-border: rgba(7, 31, 61, 0.18);
+  --stahl-muted: rgba(7, 31, 61, 0.66);
 
   width: 100%;
-  color: currentColor;
+  color: var(--stahl-navy);
   font-family: inherit;
 }
 
@@ -19,85 +20,126 @@
   justify-content: space-between;
   gap: 24px;
   align-items: end;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .stahl-eyebrow {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--stahl-muted);
+  font-weight: 800;
+  color: var(--stahl-burgundy);
 }
 
 .stahl-header h2 {
   margin: 0;
-  font-size: clamp(2.2rem, 6vw, 5rem);
-  line-height: 0.92;
-  letter-spacing: -0.07em;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  font-weight: 400;
 }
 
 .stahl-updated {
   margin: 0;
   color: var(--stahl-muted);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   white-space: nowrap;
+}
+
+.stahl-feature {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 24px;
+  color: white;
+  text-decoration: none;
+  background:
+    radial-gradient(circle at top right, rgba(255,255,255,.18), transparent 32%),
+    var(--stahl-navy);
+}
+
+.stahl-feature:hover {
+  transform: translateY(-2px);
+}
+
+.stahl-feature-label {
+  color: rgba(255,255,255,.68);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.stahl-feature strong {
+  text-transform: capitalize;
+  font-size: clamp(2rem, 5vw, 4.2rem);
+  line-height: 0.95;
+  font-weight: 400;
+}
+
+.stahl-feature span:last-child {
+  color: rgba(255,255,255,.76);
+}
+
+.stahl-scroll {
+  max-height: 620px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.stahl-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.stahl-scroll::-webkit-scrollbar-thumb {
+  background: rgba(147, 0, 31, 0.35);
+  border-radius: 999px;
 }
 
 .stahl-list {
   display: grid;
-  gap: 10px;
-  padding: 12px;
+  gap: 12px;
+  padding: 14px;
   border: 1px solid var(--stahl-border);
-  border-radius: 28px;
-  background:
-    radial-gradient(
-      circle at top right,
-      color-mix(in srgb, var(--stahl-accent) 12%, transparent),
-      transparent 36%
-    ),
-    color-mix(in srgb, currentColor 3%, transparent);
+  background: var(--stahl-cream);
 }
 
 .stahl-card {
   display: grid;
-  grid-template-columns: 48px 1fr auto;
+  grid-template-columns: 52px 1fr auto;
   gap: 18px;
   align-items: center;
   padding: 18px;
   border: 1px solid var(--stahl-border);
-  border-radius: 20px;
-  background: var(--stahl-soft);
-  transition:
-    transform 180ms ease,
-    background 180ms ease,
-    border-color 180ms ease;
+  background: rgba(255,255,255,.56);
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 
 .stahl-card:hover {
   transform: translateY(-2px);
-  background: var(--stahl-soft-hover);
-  border-color: color-mix(in srgb, var(--stahl-accent) 35%, transparent);
+  border-color: rgba(147, 0, 31, 0.42);
+  background: #fff;
 }
 
 .stahl-rank {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border: 1px solid var(--stahl-border);
   border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 800;
+  color: var(--stahl-burgundy);
+  font-size: 0.78rem;
+  font-weight: 900;
 }
 
 .stahl-content h3 {
   margin: 0;
   text-transform: capitalize;
-  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
   line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-weight: 500;
 }
 
 .stahl-meta {
@@ -106,19 +148,18 @@
   gap: 8px 14px;
   margin-top: 8px;
   color: var(--stahl-muted);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
 }
 
 .stahl-category {
-  color: currentColor;
-  opacity: 0.78;
-  font-weight: 700;
+  color: var(--stahl-green);
+  font-weight: 800;
 }
 
 .stahl-related {
   margin: 8px 0 0;
   color: var(--stahl-muted);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   line-height: 1.4;
 }
 
@@ -129,24 +170,26 @@
 }
 
 .stahl-links a {
-  color: inherit;
+  color: var(--stahl-navy);
   border: 1px solid var(--stahl-border);
   border-radius: 999px;
-  padding: 8px 11px;
+  padding: 9px 13px;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
 }
 
 .stahl-links a:hover {
-  border-color: var(--stahl-accent);
+  color: white;
+  background: var(--stahl-burgundy);
+  border-color: var(--stahl-burgundy);
 }
 
 .stahl-loading {
   border: 1px solid var(--stahl-border);
-  border-radius: 24px;
   padding: 28px;
   color: var(--stahl-muted);
+  background: var(--stahl-cream);
 }
 
 @media (max-width: 700px) {
@@ -158,8 +201,29 @@
     margin-top: 12px;
   }
 
+  .stahl-feature {
+    padding: 20px;
+  }
+
+  .stahl-scroll {
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .stahl-list {
+    padding: 10px;
+  }
+
   .stahl-card {
-    grid-template-columns: 44px 1fr;
+    grid-template-columns: 42px 1fr;
+    gap: 14px;
+    padding: 15px;
+  }
+
+  .stahl-rank {
+    width: 40px;
+    height: 40px;
   }
 
   .stahl-links {
