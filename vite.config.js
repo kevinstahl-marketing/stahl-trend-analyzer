@@ -3,6 +3,9 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
+  define: {
+    "process.env.NODE_ENV": JSON.stringify("production"),
+  },
   build: {
     lib: {
       entry: "src/main.jsx",
@@ -12,7 +15,12 @@ export default defineConfig({
     },
     rollupOptions: {
       output: {
-        assetFileNames: "embed.css",
+        assetFileNames: (assetInfo) => {
+          if (assetInfo.name && assetInfo.name.endsWith(".css")) {
+            return "embed.css";
+          }
+          return "assets/[name]-[hash][extname]";
+        },
       },
     },
   },
