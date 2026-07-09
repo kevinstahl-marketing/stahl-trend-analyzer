@@ -2,6 +2,17 @@ import { getTrendCategoryId } from "../src/constants/trendCategories.js";
 import { fetchSerpApiTrends } from "../src/services/serpapi/trends.js";
 
 export default async function handler(req, res) {
+  res.setHeader(
+    "Access-Control-Allow-Origin",
+    "https://www.thestahlmarketing.com",
+  );
+  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+  if (req.method === "OPTIONS") {
+    return res.status(200).end();
+  }
+
   const apiKey = process.env.SERPAPI_API_KEY;
 
   if (!apiKey) {

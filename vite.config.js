@@ -1,26 +1,23 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { resolve } from "path";
 
 export default defineConfig({
   plugins: [react()],
-  define: {
-    "process.env.NODE_ENV": JSON.stringify("production"),
-  },
+
   build: {
-    lib: {
-      entry: "src/main.jsx",
-      name: "StahlTrendWidget",
-      fileName: () => "embed.js",
-      formats: ["iife"],
-    },
+    outDir: "dist",
+    emptyOutDir: true,
+
     rollupOptions: {
+      input: {
+        trends: resolve(__dirname, "src/embeds/trends/main.jsx"),
+      },
+
       output: {
-        assetFileNames: (assetInfo) => {
-          if (assetInfo.name && assetInfo.name.endsWith(".css")) {
-            return "embed.css";
-          }
-          return "assets/[name]-[hash][extname]";
-        },
+        entryFileNames: "embed/[name].js",
+        chunkFileNames: "embed/[name]-[hash].js",
+        assetFileNames: "embed/[name][extname]",
       },
     },
   },
