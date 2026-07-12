@@ -1,7 +1,11 @@
 import { getTrendingNow } from "../src/services/trends/trendService.js";
+import { getTrendCategoryId } from "../src/constants/trendCategories.js";
 
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "https://www.thestahlmarketing.com");
+  res.setHeader(
+    "Access-Control-Allow-Origin",
+    "https://www.thestahlmarketing.com"
+  );
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
@@ -15,23 +19,34 @@ export default async function handler(req, res) {
       category = "all",
       hours = "24",
       limit = "12",
-      categoryId = null,
+      categoryId,
     } = req.query;
+
+    const normalizedCategory = String(category).toLowerCase();
+
+    /*
+     * Allow a raw categoryId for testing or special cases.
+     * Otherwise, resolve the friendly category name from our map.
+     */
+    const resolvedCategoryId =
+      categoryId !== undefined
+        ? Number(categoryId)
+        : getTrendCategoryId(normalizedCategory);
 
     const data = await getTrendingNow({
       apiKey: process.env.SERPAPI_API_KEY,
       geo,
-      category,
+      category: normalizedCategory,
       hours,
       limit: Number(limit),
-      categoryId: categoryId !== null ? Number(categoryId) : null,
+      categoryId: resolvedCategoryId,
     });
 
-    res.status(200).json(data);
+    return res.status(200).json(data);
   } catch (error) {
     console.error("Trends API error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       error: "Failed to load trends",
     });
   }

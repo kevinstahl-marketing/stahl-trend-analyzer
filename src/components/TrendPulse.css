@@ -1,0 +1,94 @@
+.stahl-pulse {
+  --pulse-navy: #071f3d;
+  --pulse-burgundy: #93001f;
+  --pulse-cream: #f4f1ec;
+  --pulse-border: rgba(7, 31, 61, 0.16);
+
+  display: flex;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+  border-block: 1px solid var(--pulse-border);
+  background: var(--pulse-cream);
+  color: var(--pulse-navy);
+  font-family: inherit;
+}
+
+.stahl-pulse * {
+  box-sizing: border-box;
+}
+
+.stahl-pulse-label {
+  flex: 0 0 auto;
+  padding: 12px 16px;
+  background: var(--pulse-burgundy);
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.stahl-pulse-window {
+  flex: 1;
+  overflow: hidden;
+}
+
+.stahl-pulse-track {
+  display: flex;
+  width: max-content;
+  animation: stahl-pulse-marquee 42s linear infinite;
+}
+
+.stahl-pulse:hover .stahl-pulse-track {
+  animation-play-state: paused;
+}
+
+.stahl-pulse-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.stahl-pulse-item span {
+  color: var(--pulse-burgundy);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.stahl-pulse-item:hover {
+  background: rgba(147, 0, 31, 0.08);
+}
+
+@keyframes stahl-pulse-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 700px) {
+  .stahl-pulse {
+    display: block;
+  }
+
+  .stahl-pulse-label {
+    display: inline-block;
+    padding: 9px 12px;
+  }
+
+  .stahl-pulse-item {
+    padding: 10px 14px;
+    font-size: 0.86rem;
+  }
+}

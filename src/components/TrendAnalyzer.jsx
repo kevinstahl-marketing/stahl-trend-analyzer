@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 const API_URL =
-  "https://stahl-trend-analyzer.vercel.app/api/trends?category=all&geo=US&hours=24&limit=12";
+  "https://stahl-trend-analyzer.vercel.app/api/trends?category=all&geo=US&hours=24&limit=13";
 
 function formatVolume(value) {
   if (!value) return "—";
@@ -64,7 +64,7 @@ export default function TrendAnalyzer() {
     <section className="stahl-trends">
       <header className="stahl-header">
         <div>
-          <p className="stahl-eyebrow">Live Search Demand</p>
+          <p className="stahl-eyebrow">Today's Top Google Searches</p>
           <h2>Trending Searches</h2>
         </div>
 

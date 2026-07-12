@@ -1,0 +1,825 @@
+.google-trends-drawer {
+  --stahl-burgundy: #8f001f;
+  --stahl-navy: #0b2345;
+  --stahl-cream: #f3efe8;
+  --stahl-green: #214e3b;
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+
+  color: var(--stahl-navy);
+  font-family: inherit;
+}
+
+.google-trends-drawer,
+.google-trends-drawer *,
+.google-trends-drawer *::before,
+.google-trends-drawer *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   COLLAPSED TRIGGER
+   ========================================================= */
+
+.google-trends-drawer__trigger {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+
+  display: grid;
+  grid-template-columns:
+    minmax(270px, 0.95fr)
+    minmax(240px, 1.15fr)
+    auto;
+  align-items: center;
+  gap: 30px;
+
+  width: 100%;
+  min-height: 124px;
+  padding: 15px 17px;
+
+  overflow: hidden;
+
+  border: 0;
+  border-radius: 22px;
+
+  background: transparent;
+
+  box-shadow:
+    0 18px 48px rgba(11, 35, 69, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  color: inherit;
+  font: inherit;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    border-radius 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    background 220ms ease;
+}
+
+/* Main glass layer */
+.google-trends-drawer__trigger::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.18),
+      rgba(255, 255, 255, 0.075)
+    );
+
+  backdrop-filter: blur(30px) saturate(112%);
+  -webkit-backdrop-filter: blur(30px) saturate(112%);
+
+  pointer-events: none;
+}
+
+/* Soft tint and reflection */
+.google-trends-drawer__trigger::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  border-radius: inherit;
+
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(255, 255, 255, 0.18),
+      transparent 32%
+    ),
+    linear-gradient(
+      120deg,
+      rgba(143, 0, 31, 0.04),
+      transparent 38%,
+      rgba(11, 35, 69, 0.035)
+    );
+
+  pointer-events: none;
+}
+
+/* Keep text and controls crisp */
+.google-trends-drawer__trigger > * {
+  position: relative;
+  z-index: 1;
+
+  filter: none;
+  opacity: 1;
+}
+
+.google-trends-drawer__trigger:hover {
+  box-shadow:
+    0 22px 56px rgba(11, 35, 69, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.google-trends-drawer__trigger:hover::before {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.22),
+      rgba(255, 255, 255, 0.09)
+    );
+}
+
+.google-trends-drawer__trigger:focus-visible {
+  outline: 2px solid var(--stahl-burgundy);
+  outline-offset: 4px;
+}
+
+.google-trends-drawer.is-open
+  .google-trends-drawer__trigger {
+  border-radius: 22px 22px 0 0;
+}
+
+/* =========================================================
+   INTRO COPY
+   ========================================================= */
+
+.google-trends-drawer__intro {
+  min-width: 0;
+}
+
+.google-trends-drawer__source {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 9px;
+
+  color: var(--stahl-burgundy);
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.google-trends-drawer__google-mark {
+  display: inline-grid;
+  grid-template-columns: repeat(4, 4px);
+  gap: 2px;
+
+  flex: 0 0 auto;
+}
+
+.google-trends-drawer__google-mark i {
+  display: block;
+
+  width: 4px;
+  height: 16px;
+
+  border-radius: 999px;
+}
+
+.google-trends-drawer__google-mark i:nth-child(1) {
+  background: #4285f4;
+}
+
+.google-trends-drawer__google-mark i:nth-child(2) {
+  background: #ea4335;
+}
+
+.google-trends-drawer__google-mark i:nth-child(3) {
+  background: #fbbc05;
+}
+
+.google-trends-drawer__google-mark i:nth-child(4) {
+  background: #34a853;
+}
+
+.google-trends-drawer__title {
+  margin: 0 0 8px;
+
+  color: var(--stahl-navy);
+  font-family: inherit;
+  font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.google-trends-drawer__description {
+  max-width: 390px;
+
+  color: rgba(11, 35, 69, 0.66);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.google-trends-drawer__description span {
+  color: var(--stahl-green);
+  font-weight: 700;
+}
+
+/* =========================================================
+   MARQUEE
+   ========================================================= */
+
+.google-trends-drawer__marquee {
+  min-width: 0;
+  overflow: hidden;
+
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.google-trends-drawer__track {
+  display: flex;
+  width: max-content;
+
+  animation: stahl-google-trends-scroll 42s linear infinite;
+}
+
+.google-trends-drawer__trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+
+  flex: 0 0 auto;
+
+  padding: 15px 18px;
+
+  white-space: nowrap;
+}
+
+.google-trends-drawer__trend::after {
+  content: "•";
+  margin-left: 18px;
+  color: rgba(11,35,69,.22);
+  font-size: 1.15rem;
+}
+
+.google-trends-drawer__trend b {
+  color: var(--stahl-navy);
+  font-size: 1.14rem;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.google-trends-drawer__trend em {
+  color: var(--stahl-burgundy);
+  font-size: 0.9rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.google-trends-drawer__trigger:hover
+  .google-trends-drawer__track {
+  animation-play-state: paused;
+}
+
+/* =========================================================
+   STATUS AND TOGGLE
+   ========================================================= */
+
+.google-trends-drawer__action {
+  display: grid;
+  justify-items: end;
+  gap: 11px;
+
+  flex: 0 0 auto;
+}
+
+.google-trends-drawer__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 6px 10px;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.1);
+
+  color: var(--stahl-green);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 8px 18px rgba(11, 35, 69, 0.05);
+}
+
+.google-trends-drawer__status i {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: #34a853;
+
+  box-shadow: 0 0 0 4px rgba(52, 168, 83, 0.1);
+
+  animation: stahl-google-live-pulse 1.8s ease-in-out infinite;
+}
+
+.google-trends-drawer__expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--stahl-burgundy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.google-trends-drawer__expand svg {
+  width: 17px;
+  height: 17px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+
+  transition: transform 280ms ease;
+}
+
+.google-trends-drawer.is-open
+  .google-trends-drawer__expand svg {
+  transform: rotate(180deg);
+}
+
+/* =========================================================
+   ZERO-HEIGHT COLLAPSE
+   ========================================================= */
+
+.google-trends-drawer__collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+
+  overflow: hidden;
+
+  opacity: 0;
+
+  transition:
+    grid-template-rows 440ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+}
+
+.google-trends-drawer.is-open
+  .google-trends-drawer__collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.google-trends-drawer__collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* =========================================================
+   EXPANDED GLASS PANEL
+   ========================================================= */
+
+.google-trends-drawer__panel {
+  position: relative;
+  isolation: isolate;
+
+  padding: 30px;
+
+  overflow: hidden;
+
+  border: 0;
+  border-radius: 0 0 22px 22px;
+
+  background: transparent;
+
+  box-shadow:
+    0 24px 56px rgba(11, 35, 69, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Expanded glass layer */
+.google-trends-drawer__panel::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.19),
+      rgba(255, 255, 255, 0.08)
+    );
+
+  backdrop-filter: blur(34px) saturate(112%);
+  -webkit-backdrop-filter: blur(34px) saturate(112%);
+
+  pointer-events: none;
+}
+
+/* Expanded tint layer */
+.google-trends-drawer__panel::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  border-radius: inherit;
+
+  background:
+    radial-gradient(
+      circle at 14% 0%,
+      rgba(255, 255, 255, 0.17),
+      transparent 32%
+    ),
+    linear-gradient(
+      125deg,
+      rgba(143, 0, 31, 0.035),
+      transparent 42%,
+      rgba(11, 35, 69, 0.035)
+    );
+
+  pointer-events: none;
+}
+
+.google-trends-drawer__panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================================
+   PANEL HEADER
+   ========================================================= */
+
+.google-trends-drawer__panel-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+
+  padding-bottom: 24px;
+
+  border-bottom: 1px solid rgba(11, 35, 69, 0.1);
+}
+
+.google-trends-drawer__eyebrow {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: var(--stahl-burgundy);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.google-trends-drawer__panel-header h3 {
+  margin: 0;
+
+  color: var(--stahl-navy);
+  font-family: inherit;
+  font-size: clamp(1.7rem, 3vw, 2.8rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.google-trends-drawer__panel-header a,
+.google-trends-drawer__footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--stahl-burgundy);
+  font-size: 0.81rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.google-trends-drawer__panel-header a:hover,
+.google-trends-drawer__footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* =========================================================
+   TREND LIST
+   ========================================================= */
+
+.google-trends-drawer__list {
+  display: grid;
+}
+
+.google-trends-drawer__item {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+
+  min-height: 84px;
+  padding: 15px 4px;
+
+  border-bottom: 1px solid rgba(11, 35, 69, 0.09);
+
+  transition:
+    padding 180ms ease,
+    background 180ms ease,
+    border-radius 180ms ease;
+}
+
+.google-trends-drawer__item:hover {
+  padding-right: 14px;
+  padding-left: 14px;
+
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.google-trends-drawer__rank {
+  color: rgba(11, 35, 69, 0.38);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.google-trends-drawer__item-main {
+  min-width: 0;
+}
+
+.google-trends-drawer__item-main small {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: var(--stahl-green);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.google-trends-drawer__item-main h4 {
+  margin: 0;
+
+  overflow: hidden;
+
+  color: var(--stahl-navy);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.google-trends-drawer__stats {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+}
+
+.google-trends-drawer__stats strong {
+  color: var(--stahl-burgundy);
+  font-size: 1.02rem;
+}
+
+.google-trends-drawer__stats small {
+  color: rgba(11, 35, 69, 0.5);
+  font-size: 0.69rem;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.google-trends-drawer__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding-top: 21px;
+
+  color: rgba(11, 35, 69, 0.54);
+  font-size: 0.71rem;
+}
+
+/* =========================================================
+   ANIMATION
+   ========================================================= */
+
+@keyframes stahl-google-trends-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes stahl-google-live-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.88);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .google-trends-drawer__trigger {
+    grid-template-columns: minmax(240px, 1fr) auto;
+    gap: 15px;
+  }
+
+  .google-trends-drawer__marquee {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    margin: 0 -26px -22px;
+    padding: 12px 0;
+
+    background: rgba(255, 255, 255, 0.045);
+  }
+
+  .google-trends-drawer__action {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 640px) {
+  .google-trends-drawer__trigger {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 15px;
+
+    min-height: 0;
+    padding: 18px;
+
+    border-radius: 18px;
+  }
+
+  .google-trends-drawer__trigger::before {
+    backdrop-filter: blur(24px) saturate(108%);
+    -webkit-backdrop-filter: blur(24px) saturate(108%);
+  }
+
+  .google-trends-drawer.is-open
+    .google-trends-drawer__trigger {
+    border-radius: 18px 18px 0 0;
+  }
+
+  .google-trends-drawer__source {
+    font-size: 0.59rem;
+  }
+
+  .google-trends-drawer__title {
+    font-size: 1.2rem;
+  }
+
+  .google-trends-drawer__description {
+    max-width: 260px;
+    font-size: 0.74rem;
+  }
+
+  .google-trends-drawer__description span {
+    display: block;
+  }
+
+  .google-trends-drawer__action {
+    align-self: start;
+  }
+
+  .google-trends-drawer__status {
+    padding: 5px 8px;
+  }
+
+  .google-trends-drawer__expand {
+    font-size: 0;
+  }
+
+  .google-trends-drawer__expand svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .google-trends-drawer__marquee {
+    margin: 0 -18px -18px;
+    padding: 11px 0;
+  }
+
+  .google-trends-drawer__trend {
+    padding: 15px 16px;
+  }
+
+  .google-trends-drawer__trend b {
+    font-size: 0.98rem;
+  }
+
+  .google-trends-drawer__trend em {
+    font-size: 0.8rem;
+  }
+
+  .google-trends-drawer__panel {
+    padding: 23px 18px;
+
+    border-radius: 0 0 18px 18px;
+  }
+
+  .google-trends-drawer__panel::before {
+    backdrop-filter: blur(27px) saturate(108%);
+    -webkit-backdrop-filter: blur(27px) saturate(108%);
+  }
+
+  .google-trends-drawer__panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .google-trends-drawer__panel-header h3 {
+    font-size: 1.8rem;
+  }
+
+  .google-trends-drawer__item {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 12px;
+
+    min-height: 78px;
+  }
+
+  .google-trends-drawer__stats {
+    grid-column: 2;
+    justify-items: start;
+
+    margin-top: -6px;
+  }
+
+  .google-trends-drawer__stats small {
+    display: none;
+  }
+
+  .google-trends-drawer__footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .google-trends-drawer__track,
+  .google-trends-drawer__status i {
+    animation: none;
+  }
+
+  .google-trends-drawer__collapse,
+  .google-trends-drawer__trigger,
+  .google-trends-drawer__expand svg {
+    transition: none;
+  }
+}
